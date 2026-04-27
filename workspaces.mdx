@@ -1,0 +1,80 @@
+---
+title: "Workspaces: organize your company data"
+description: "Workspaces are the top-level containers in Facultet Analytics. Each workspace holds its own integrations, dashboards, team members, and settings."
+---
+
+A workspace represents one company or school. Everything in Facultet Analytics — your CRM connections, ad accounts, dashboards, team members, pipeline configuration, and payroll rules — belongs to a workspace. If you manage more than one business, you can create multiple workspaces and switch between them from the sidebar.
+
+## Creating a workspace
+
+When you sign up, Facultet Analytics walks you through creating your first workspace. Enter your company or school name and click **Create workspace**.
+
+To create additional workspaces later, open the workspace switcher in the top-left corner of the sidebar and click **New workspace**.
+
+## Workspace settings
+
+Go to **Settings → Workspace** to configure the core properties of your workspace. Only **owners** and **admins** can edit workspace settings.
+
+| Setting | What it controls |
+|---|---|
+| **Name** | Displayed in the sidebar and workspace switcher |
+| **Timezone** | Used for all dashboard date calculations and daily snapshots |
+| **Currency** | Displayed in revenue and payroll figures across dashboards |
+| **Logo** | Shown in the workspace switcher and (on Enterprise) in white-label dashboards |
+
+<Warning>
+  The workspace **timezone** affects how all dates are calculated across every dashboard — including which deals fall in a given day, week, or month. Set this to your local business timezone before you start using the dashboards. Changing it later will shift how historical data is bucketed.
+</Warning>
+
+### CRM and pipeline configuration
+
+After connecting Kommo, you also configure two pipeline settings in **Settings → Workspace**:
+
+- **Target pipeline** — the Kommo pipeline whose deals appear in your Sales dashboards. Deals from other pipelines are not counted.
+- **Won stages** — the pipeline stages that count as a completed sale. Select all stages that represent a final payment or enrollment confirmation.
+
+Click **Refresh from CRM** to pull the latest stage names and order directly from Kommo.
+
+## Switching between workspaces
+
+If you belong to more than one workspace, the workspace switcher appears in the top-left corner of the sidebar. Click it to see all your workspaces and select a different one. Each workspace is fully isolated — switching does not carry over any filters, settings, or data.
+
+## Team roles
+
+Every member of a workspace is assigned a role. Roles control which sections of the platform a member can access and, for sales roles, whether they see all deals or only their own.
+
+<CardGroup cols={2}>
+  <Card title="Owner" icon="crown">
+    Full access to all sections, including billing and subscription management. There is one owner per workspace.
+  </Card>
+  <Card title="Admin" icon="shield">
+    Full access to all sections and settings. Cannot manage the subscription plan. Use this role for operations leads who need complete visibility.
+  </Card>
+  <Card title="ROP (Head of Sales)" icon="users">
+    Access to Overview, Sales, Cross-Analytics, Pulse, and Reports. Can see all managers' deals. No access to Marketing or Settings.
+  </Card>
+  <Card title="Manager" icon="user">
+    Access to Overview and Sales — but only their own deals. Assign this role to individual sales managers tracked in Kommo.
+  </Card>
+  <Card title="Marketer" icon="megaphone">
+    Access to Overview, Marketing, Cross-Analytics, Pulse, and Reports. Can manage ad account connections. No access to Sales or Settings.
+  </Card>
+  <Card title="Analyst" icon="chart-bar">
+    Read-only access to all sections: Overview, Marketing, Sales, Cross-Analytics, Pulse, Finance, and Reports. Cannot change any settings.
+  </Card>
+  <Card title="Viewer" icon="eye">
+    Access to the Overview dashboard only. Use this for stakeholders who need a high-level snapshot without full platform access.
+  </Card>
+</CardGroup>
+
+<Note>
+  The **Manager** role is linked to a specific Kommo manager account. When you invite a team member with the Manager role, connect their Facultet account to their Kommo manager record in **Settings → Team** so they see only their own deals in the Sales dashboards.
+</Note>
+
+## Inviting team members
+
+Go to **Settings → Team** and click **Invite member**. Enter the person's email address and select their role.
+
+Facultet Analytics sends them a magic-link invitation by email. When they click the link, they join your workspace automatically — no password setup required. Invitations expire after a set period; if they miss it, send a new invite from the same screen.
+
+Owners and admins can change a member's role or remove them from the workspace at any time from **Settings → Team**.

@@ -1,0 +1,91 @@
+---
+title: "Connect Meta Ads to Facultet Analytics"
+description: "Sync Meta Ads campaign spend, impressions, clicks, and creative performance into Facultet Analytics to measure marketing ROI alongside CRM data."
+---
+
+Connecting Meta Ads brings your Facebook and Instagram campaign data into Facultet Analytics. Spend, impressions, clicks, CTR, CPM, and CPC sync daily at the campaign, ad set, ad, and creative level — giving you a unified view of marketing performance alongside your CRM pipeline.
+
+## Prerequisites
+
+- You must have **admin access** to the Meta Business account that owns the ad account.
+- You must be an **admin** on the specific ad account you want to connect.
+- Your Facultet Analytics user must have the **admin**, **owner**, or **marketer** role in the workspace.
+
+## Connect your Meta Ads account
+
+<Steps>
+  <Step title="Open the integrations list">
+    In Facultet Analytics, go to **Settings → Integrations** and find **Meta Ads** in the list of available sources.
+  </Step>
+  <Step title="Start the connection">
+    Click **Connect** on the Meta Ads card.
+  </Step>
+  <Step title="Authorize via Facebook">
+    You will be redirected to the Facebook OAuth screen. Log in with the account that has admin access to your Meta Business Manager and click **Continue** to grant the required permissions.
+  </Step>
+  <Step title="Select your ad account">
+    After authorization, you return to Facultet Analytics and see a list of ad accounts available under your Business Manager. Select the account you want to track and confirm.
+  </Step>
+</Steps>
+
+<Warning>
+Connecting your ad account immediately triggers a full historical sync going back 90 days. This runs automatically in the background and cannot be paused. For large ad accounts with many campaigns, the initial sync may take several minutes.
+</Warning>
+
+## Initial sync
+
+The first sync imports 90 days of campaign history — campaigns, ad sets, ads, creatives, and daily spend breakdowns. Dashboards start populating as data arrives; you do not need to wait for the full sync to complete before exploring the Marketing section.
+
+## Ongoing sync
+
+After the initial sync, Facultet Analytics updates spend data **daily**. Meta finalizes ad spend figures with a 1-day delay, so yesterday's numbers may shift slightly until they are confirmed by Meta. The sync re-fetches the last 7 days on every run to catch any retroactive adjustments.
+
+## Managing campaign inclusion
+
+By default, every campaign in your ad account is included in all marketing metrics. If you run campaigns that should not count toward your dashboards (for example, internal testing campaigns), you can exclude them:
+
+1. Go to **Settings → Integrations → Meta → Campaigns**.
+2. Toggle off any campaigns you want to exclude from metrics.
+
+Excluded campaigns are hidden from spend totals, CTR, CPM, and CPC calculations across all Marketing dashboards. New campaigns added in Meta are automatically included — you only need to act if you want to exclude specific ones.
+
+## Attribution: linking ad clicks to CRM leads
+
+Facultet Analytics automatically matches UTM-tagged leads from Kommo to the Meta campaigns that generated them, powering the Cross-channel Attribution and ROMI dashboards.
+
+<Tip>
+For attribution to work, add UTM parameters to the destination URLs in your Meta ads:
+
+- `utm_source` — traffic source (e.g. `facebook`)
+- `utm_medium` — channel type (e.g. `cpc`)
+- `utm_campaign` — campaign name or ID
+
+When a lead is created in Kommo with a matching `utm_campaign` value, Facultet Analytics links it to the corresponding Meta campaign automatically. No extra setup is needed on the Facultet Analytics side.
+</Tip>
+
+## What data is synced
+
+| Entity | Details |
+|---|---|
+| Campaigns | Name, status, objective, and budget |
+| Ad sets | Name, status, targeting summary, and budget |
+| Ads | Name, status, UTM parameters, and landing URL |
+| Creatives | Preview image or video, headline, body copy, and call-to-action |
+| Daily insights | Spend, impressions, clicks, CTR, CPM, CPC, and conversions — at ad level, aggregated up to campaign level |
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Spend shows lower than expected">
+    Check whether affected campaigns are set to **Included** in **Settings → Integrations → Meta → Campaigns**. Campaigns toggled off are excluded from all spend totals. If the campaigns are included, the discrepancy may be due to Meta's 1-day reporting delay — check again the next day once Meta finalizes the figures.
+  </Accordion>
+  <Accordion title="New campaigns are not appearing">
+    Campaign structure (campaigns, ad sets, ads) refreshes every 10 minutes during incremental syncs. If you just created a new campaign in Meta Ads Manager, wait up to 10 minutes and refresh the dashboard.
+  </Accordion>
+  <Accordion title="Attribution is not matching leads to campaigns">
+    Verify that the UTM parameters on your ads match what Kommo records on the lead. The most common cause is that `utm_campaign` in the ad URL uses a Meta macro (such as `{{campaign.id}}`) — Facultet Analytics resolves standard Meta macros automatically, but custom naming conventions may not match. Check the UTM values on a sample lead in Kommo against the campaign name or ID in Facultet Analytics.
+  </Accordion>
+  <Accordion title="Token expired or connection shows an error">
+    Go to **Settings → Integrations** and click **Reconnect** on the Meta Ads card. Complete the Facebook OAuth flow again to issue fresh credentials.
+  </Accordion>
+</AccordionGroup>

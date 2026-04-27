@@ -1,0 +1,79 @@
+---
+title: "Sales dashboard: pipeline, managers, and funnels"
+description: "Track leads, won and lost deals, manager performance, pipeline distribution, and cohort conversion across your entire sales operation."
+---
+
+The Sales section gives you a detailed view of your pipeline's health for any time period. You can see totals at the team level, break them down by manager, visualize where deals are sitting in your funnel, and understand how cohorts of leads move through to conversion. Everything is filtered to your configured target pipeline, so you are always looking at the right data.
+
+## Date filters
+
+The date range selector at the top of the Sales section determines which leads are included in most views. In general, the filter applies to the **lead creation date** — you are looking at deals that entered your pipeline during the chosen period.
+
+<Note>
+**Fact vs Cross — two different counting methods appear in Sales too.** "Fact" metrics count the won event timestamp (when the deal was actually won). "Cross" or cohort metrics count leads *created* in the period that are *currently* in a won stage. These two numbers will differ, especially for older periods where some leads converted after the period ended. See the [Cross-analytics](/dashboards/cross-analytics) page for a deeper explanation.
+</Note>
+
+## Sub-pages
+
+<Tabs>
+  <Tab title="Summary">
+    The **Summary** page (`/sales`) shows your team's overall results for the selected period:
+
+    - **Total leads** — all new deals created in the pipeline during the period
+    - **Won** — deals currently in a won stage that were created in the period
+    - **Lost** — deals closed as lost that were created in the period
+    - **Revenue** — sum of won deal values
+    - **Conversion rate** — won deals divided by total deals
+    - **Average ticket** — average value of a won deal
+    - **Daily leads pace** — average leads per day in the period
+
+    A bar chart below the KPIs shows the daily lead volume so you can spot slow days or traffic spikes.
+  </Tab>
+  <Tab title="Managers">
+    The **Managers** page (`/sales/managers`) breaks down every metric from the Summary by individual manager. For each manager you see:
+
+    - Leads assigned in the period
+    - Won and lost counts
+    - Revenue
+    - Conversion rate
+    - **SLA** — average time from lead creation to first outgoing message (response speed)
+    - **Transferred out** — deals this manager moved out of the target pipeline
+
+    The table sorts by revenue by default. Managers with high lead volume but low conversion are flagged, making it easy to identify coaching opportunities.
+
+    <Tip>
+    Managers with no deals in the selected period are still shown in the table (with zero values) so you can confirm they were active and just had a quiet stretch, rather than having their data missing.
+    </Tip>
+  </Tab>
+  <Tab title="Pipeline (Funnel)">
+    The **Pipeline** page (`/sales/pipeline`) shows how deals created in the period are currently distributed across your pipeline stages.
+
+    Each stage appears as a bar showing the number of deals and total value sitting there right now. This view answers questions like "How many deals are stuck in the offer stage?" or "Is there a bottleneck before the invoice step?"
+
+    <Info>
+    The funnel shows the *current* stage of deals created in the period — not a historical snapshot of where they were on a specific date. Deals that have moved to an execution pipeline after being won are not included in this view.
+    </Info>
+  </Tab>
+  <Tab title="Cohorts">
+    The **Cohorts** page (`/sales/cohorts`) groups leads by the period in which they were created, then shows you their *current* status today.
+
+    This is the marketing cohort view. For each cohort (e.g., all leads created in March), you see how many are now won, still in the pipeline, or lost. This view corresponds to what you would see if you filtered your CRM to "created in period, show all stages."
+
+    Use cohorts to answer questions like: "Of the leads we generated in January, what percentage have converted by now?"
+  </Tab>
+  <Tab title="Left funnel (Moved)">
+    The **Left funnel** page (`/sales/moved`) tracks deals that were created in your target pipeline but have since been moved into other pipelines in your CRM.
+
+    This is an important quality check. Deals sometimes get transferred out of the main pipeline into specialist or execution pipelines without being marked as won or lost. The Left funnel page gives you a full list of those deals, showing:
+
+    - The deal and its original creation date
+    - Which pipeline it moved to and when
+    - The responsible manager
+
+    The summary at the top shows the total count and a breakdown by destination pipeline and manager.
+
+    <Warning>
+    Deals that moved to your configured **execution pipelines** (pipelines where won deals go after signing) are expected and shown separately from deals that moved to unrelated pipelines. Make sure your execution pipeline IDs are configured in **Settings → Workspace** so these are not treated as losses.
+    </Warning>
+  </Tab>
+</Tabs>

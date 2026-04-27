@@ -1,0 +1,82 @@
+{
+  "projectType": "saas",
+  "projectName": "Facultet Analytics",
+  "projectDescription": "B2B SaaS analytics platform for education and service businesses that unifies marketing, sales, manager discipline, and cross-channel attribution into a single command center.",
+  "theme": "almond",
+  "primaryColor": "#1c8c7c",
+  "lightColor": "#d5ece4",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "workspaces"
+            ]
+          },
+          {
+            "group": "Dashboards",
+            "pages": [
+              "dashboards/overview",
+              "dashboards/marketing",
+              "dashboards/sales",
+              "dashboards/cross-analytics",
+              "dashboards/discipline"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/kommo-amocrm",
+              "integrations/meta-ads"
+            ]
+          },
+          {
+            "group": "Settings",
+            "pages": [
+              "settings/workspace",
+              "settings/team-roles",
+              "settings/goals-kpi",
+              "settings/payroll-rules"
+            ]
+          },
+          {
+            "group": "Plans & Billing",
+            "pages": [
+              "billing/plans",
+              "billing/trial"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Multi-tenant workspaces with 7 role levels",
+    "Marketing analytics: spend, CPL, CAC, ROAS, impressions per campaign and creative",
+    "Sales analytics: leads, conversions, pipeline funnel, cohort analysis",
+    "Manager discipline: SLA response time, daily snapshots, incident tracking",
+    "Cross-channel attribution linking ad spend to revenue",
+    "Automated payroll calculation with progressive commission and bonuses",
+    "Manager activity tracking: calls, chats, tasks, and composite score",
+    "amoCRM (Kommo) OAuth integration with incremental sync",
+    "Meta Ads integration with campaign, ad, and creative breakdown",
+    "Email invite-based team onboarding with magic-link auth"
+  ],
+  "publicApiSurface": [
+    "GET /api/v2/metrics — KPI aggregates for dashboards",
+    "GET /api/v2/team — team member list and manager data",
+    "GET /api/v2/workspace — workspace settings and plan info",
+    "GET /api/v2/goals — goals and KPI targets",
+    "POST /api/v2/integrations/amocrm/connect — connect Kommo OAuth",
+    "POST /api/v2/integrations/meta/connect — connect Meta Ads account",
+    "GET /api/v2/integrations/amocrm/sync — trigger manual sync",
+    "POST /api/v2/billing/stripe-webhook — Stripe webhook handler",
+    "GET /api/v2/reports — report export endpoints (CSV, PDF)"
+  ]
+}

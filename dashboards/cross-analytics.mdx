@@ -1,0 +1,79 @@
+---
+title: "Cross-analytics: attribute revenue to ad spend"
+description: "Connect your ad spend to actual sales revenue with cross-channel attribution. Understand which campaigns, sources, and UTM paths drive real conversions."
+---
+
+Cross-analytics is the section that bridges your marketing spend and your sales results. Instead of treating advertising metrics and CRM data as separate worlds, it joins them — so you can see which campaigns and channels are actually generating revenue, not just clicks or leads.
+
+The cross-channel attribution view is currently available in the **Marketing → Attribution** tab. The standalone Cross-analytics section is under active development, with ROMI and LTV analysis coming soon.
+
+## How attribution works
+
+When a lead enters your CRM, Facultet Analytics checks several signals to determine where that lead came from.
+
+<Steps>
+  <Step title="Ad campaign attribution">
+    If a deal was created from a click on one of your ads, it is automatically linked to the specific campaign. This happens when your ad tracking is set up correctly and the UTM parameters from the ad link are captured in the CRM lead record.
+  </Step>
+  <Step title="UTM parameters">
+    When someone clicks a link tagged with UTM parameters (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`), those values are recorded on the lead in your CRM. Facultet Analytics reads these directly to build the UTM cohort report on the Attribution page.
+  </Step>
+  <Step title="Lead source resolution">
+    For leads that arrive without UTM tags, Facultet Analytics resolves the source from CRM contact tags and channel metadata. Recognized sources include:
+
+    - **WhatsApp** — direct messages via a WhatsApp business number or widget
+    - **Website** — form submissions or chat widgets on your site
+    - **Instagram DM** — direct message inquiries on Instagram
+    - **Telegram** — leads from Telegram bots or channels
+
+    These are reported as named channels in the Attribution channel breakdown table.
+  </Step>
+  <Step title="Unattributed deals">
+    Some deals will have no UTM parameters and no recognized source. These are counted as **unattributed**. They are still included in your total leads, sales, and revenue figures — they are real deals. They simply cannot be linked to a specific campaign or channel.
+
+    The Attribution health bar shows you what percentage of your leads fall into each category, so you can track whether your UTM tagging coverage is improving over time.
+  </Step>
+</Steps>
+
+## What the Attribution page shows you
+
+The **Marketing → Attribution** page gives you a full picture of lead source distribution and campaign linkage.
+
+<CardGroup cols={2}>
+  <Card title="Attribution health bar" icon="chart-bar">
+    A visual breakdown of your leads split into three groups: ad-attributed (linked to a campaign), lead-source-attributed (WhatsApp, website, etc.), and unattributed. A higher ad-attributed percentage means better tracking coverage.
+  </Card>
+  <Card title="Channel breakdown table" icon="table">
+    Every channel — ad platforms and organic sources — with its spend, leads, sales, and revenue side by side. The "Unattributed" row always appears last. Channels are sorted by spend.
+  </Card>
+  <Card title="UTM cohort table" icon="tag">
+    The top 50 unique combinations of UTM parameters found across your leads. Use this to verify your tracking conventions, spot inconsistent tagging, and compare traffic sources by actual conversion rate.
+  </Card>
+  <Card title="Per-channel ROAS" icon="trending-up">
+    For ad channels with spend data, each channel row shows ROAS (revenue divided by spend). This lets you compare channels on the metric that matters most: revenue return per euro spent.
+  </Card>
+</CardGroup>
+
+## Unattributed deals
+
+It is normal to have some unattributed deals, especially for leads that arrive through offline referrals, direct calls, or channels that do not support UTM tracking. These deals are not lost — they count in your total pipeline numbers and manager statistics.
+
+To reduce unattributed volume over time:
+- Make sure every ad link uses UTM parameters
+- Verify that your CRM integration is capturing UTM values from form submissions and landing pages
+- Check the Attribution health bar regularly to track your coverage trend
+
+<Info>
+The Attribution health bar and channel table on the Marketing → Attribution page update based on the date range you select. A high unattributed percentage for a specific period might indicate a tracking outage or a campaign that launched without proper UTM tags.
+</Info>
+
+## Coming soon
+
+<CardGroup cols={2}>
+  <Card title="ROMI" icon="calculator">
+    Return on Marketing Investment — a more complete profitability metric that factors in your cost of delivery, not just ad spend. Coming in a future release.
+  </Card>
+  <Card title="LTV" icon="clock">
+    Customer Lifetime Value analysis — see the long-term revenue generated by customers acquired through each channel. Coming in a future release.
+  </Card>
+</CardGroup>

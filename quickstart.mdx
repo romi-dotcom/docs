@@ -1,0 +1,70 @@
+---
+title: "Get started with Facultet Analytics"
+description: "Go from signup to seeing live sales and marketing data in your dashboards. This guide walks you through your first workspace, integration, and team invite."
+---
+
+Facultet Analytics connects to your Kommo (amoCRM) account and ad platforms, syncs your pipeline data, and surfaces it in purpose-built dashboards — all in a few minutes. Follow these steps to go from a blank account to live data.
+
+<Steps>
+  <Step title="Sign up at app.facultet.school">
+    Go to [app.facultet.school](https://app.facultet.school) and enter your email address. Facultet Analytics uses **magic-link authentication** — no password required.
+
+    Check your inbox for an email from Facultet, then click the link inside. You'll be signed in automatically and taken to the workspace setup screen.
+
+    <Tip>
+      The magic link expires after 10 minutes. If you don't see the email, check your spam folder or request a new link.
+    </Tip>
+  </Step>
+
+  <Step title="Create your workspace">
+    A workspace is the container for all of your company's data — your CRM connections, dashboards, team members, and settings all live inside it.
+
+    On the setup screen, enter your **company or school name**. This becomes your workspace name and can be changed later in **Settings → Workspace**.
+
+    Click **Create workspace** to continue.
+  </Step>
+
+  <Step title="Connect your Kommo (amoCRM) integration">
+    Go to **Settings → Integrations** and click **Connect** next to **Kommo (amoCRM)**.
+
+    You'll be redirected to Kommo's OAuth screen. Sign in to your Kommo account and authorize Facultet Analytics to read your CRM data. After authorizing, you'll be sent back to Facultet automatically.
+
+    Facultet Analytics immediately starts a **full historical sync** — pulling all your existing leads, deals, managers, and pipeline stages. Depending on how much data you have, this can take a few minutes.
+
+    <Note>
+      After the initial sync completes, data updates incrementally every minute. New deals, status changes, and manager activity appear in your dashboards within 1–2 minutes of occurring in Kommo.
+    </Note>
+  </Step>
+
+  <Step title="Configure which pipeline stages count as sales">
+    Facultet Analytics needs to know which stage in your Kommo pipeline represents a completed sale (payment received, enrollment confirmed, etc.).
+
+    Go to **Settings → Workspace** and scroll to the **CRM & Analytics** section. You'll see a list of all your pipeline stages pulled from Kommo.
+
+    Select the stages that represent a won deal — for example, "Admission place reserved" or "Leads ganados". You can select multiple stages if your pipeline has more than one closing step.
+
+    Click **Save** when done.
+
+    <Tip>
+      Not sure which stages to pick? Choose the stage where a student's payment is confirmed or enrollment is finalized. You can change this configuration at any time without losing historical data.
+    </Tip>
+  </Step>
+
+  <Step title="Invite a team member">
+    Go to **Settings → Team** and click **Invite member**.
+
+    Enter your team member's email address and choose their role. Facultet Analytics will send them a magic-link invitation — when they click it, they'll join your workspace automatically.
+
+    See [Workspaces](/workspaces) for a full breakdown of what each role can access.
+  </Step>
+
+  <Step title="Open the Overview dashboard">
+    Click **Overview** in the left sidebar. You'll see your top-level KPIs: total leads, deals in progress, revenue, conversion rates, and trends.
+
+    From here you can navigate to **Sales**, **Marketing**, or **Discipline** for detailed breakdowns. Each section has tabs for drill-downs by manager, channel, cohort, and more.
+
+    <Tip>
+      Use the date range picker at the top of any dashboard to compare different time periods. All date calculations use your workspace timezone, which you can configure in **Settings → Workspace**.
+    </Tip>
+  </Step>
+</Steps>

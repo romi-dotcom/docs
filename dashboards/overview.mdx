@@ -1,0 +1,86 @@
+---
+title: "Overview dashboard: company KPIs at a glance"
+description: "The Overview dashboard is your homepage in Facultet Analytics. See 5–8 top KPIs, daily trends, and your team's performance at a glance."
+---
+
+The Overview dashboard is the first screen you see when you open Facultet Analytics. It gives you a snapshot of your company's most important numbers for the selected date range — payments, revenue, leads, acquisition costs, and conversion metrics — all in one place. Use it for your morning check-in or to share a high-level picture with leadership.
+
+## Date range
+
+The date range selector at the top of the page controls every metric on the Overview. By default it shows the current month to date. You can switch to preset periods (today, this week, previous month) or set a custom range. The comparison row beneath the KPI cards automatically shows the equivalent prior period so you can see the trend at a glance.
+
+<Note>
+All dates are calculated in your workspace's configured time zone, not UTC. This ensures the numbers match what you see in your CRM.
+</Note>
+
+## KPI cards
+
+The top row shows your four primary KPIs.
+
+<CardGroup cols={2}>
+  <Card title="Payments (Fact)" icon="credit-card">
+    The number of deals that reached a won stage during the selected period. This is a cash-flow metric — it counts the won event timestamp, not when the lead was created.
+  </Card>
+  <Card title="Revenue" icon="wallet">
+    Total revenue from won deals in the period, using the same fact (event-based) logic as Payments.
+  </Card>
+  <Card title="Leads created" icon="users">
+    The number of new leads created in your target pipeline during the period.
+  </Card>
+  <Card title="CAC" icon="activity">
+    Customer Acquisition Cost — your total ad spend divided by the number of payments in the period. Lower is better.
+  </Card>
+</CardGroup>
+
+### Cross label (Сквозная)
+
+On the Payments and Revenue cards you may see a secondary label called **Cross** (Сквозная). This number uses a different counting method: it shows leads *created* in the selected period that are *currently* in a won stage — matching the filter you would apply in your CRM ("created in period, all stages = won").
+
+<Info>
+**Fact vs Cross — two different semantics.** Fact counts the won event timestamp (cash-flow). Cross counts leads created in the period that are now in a won stage (marketing cohort). These two numbers measure different things and will often differ, especially when looking at past periods where some leads converted later.
+</Info>
+
+## Secondary metrics
+
+Below the primary KPI row, a grid of smaller metric cells gives you additional performance context.
+
+| Metric | What it measures |
+|--------|-----------------|
+| **Ad spend** | Total ad budget spent across all connected channels (Meta, Google Ads, etc.) in the period |
+| **CPL** | Cost per Lead — ad spend divided by the total number of leads |
+| **Conversion rate** | Percentage of leads in the period that converted to a payment (lifetime cohort) |
+| **ROAS** | Return on Ad Spend — revenue divided by ad spend, expressed as a percentage |
+| **Average ticket** | Average revenue per won deal |
+| **SCL** | Sales Cycle Length — average number of days from lead creation to a won event |
+| **Win Rate** | Percentage of closed deals (won + lost) that were won |
+| **DRR** | Ad spend share of revenue — ad spend divided by revenue. Lower means more efficient ad spend |
+
+## Drill-down
+
+Clicking any primary KPI card number opens a list of the underlying deals. For example, clicking the Payments number shows every deal that had a won event in the selected period, with the deal value, date, manager name, and a direct link to the deal in your CRM.
+
+## Manager table
+
+Scroll down to the **Team** table to see each manager's results for the period side by side. Columns include:
+
+- Leads assigned
+- Contacts made, offers sent, invoices issued
+- Payments and conversion rates at each funnel stage
+- Revenue
+- CAC allocated to that manager
+- **SLA** — average response time from lead creation to first outgoing message
+
+The top-performing manager (by revenue) is highlighted. Managers with low conversion on a meaningful volume of leads are flagged so you can take action quickly.
+
+## Charts
+
+Two trend charts sit below the manager table:
+
+- **Daily leads** — bar chart showing how many leads were created each day in the period
+- **Revenue trend** — daily won revenue for the same range
+
+These charts use the current won status of each deal (lifetime cohort), so they reflect the most up-to-date picture even for past dates.
+
+<Tip>
+If Payments and Leads show different numbers than your CRM, check that your target pipeline and won stages are configured correctly in **Settings → Workspace**. Your CRM connection status is visible in **Settings → Integrations**.
+</Tip>

@@ -1,0 +1,143 @@
+---
+title: "Manager discipline: SLA, activity, and payroll"
+description: "Monitor manager response times, daily activity scores, SLA breaches, and calculate weekly payroll with bonuses and deductions in one place."
+---
+
+The Discipline section (found under **Sales → Discipline**) gives you a structured view of how your sales team operates day to day — not just what they close, but how they work. It tracks response time compliance, daily activity, historical trends, logged rule violations, and weekly payroll calculations. Use it in your morning standups, weekly reviews, and salary runs.
+
+<Warning>
+Discipline features require the **Pro or Enterprise plan**. On Starter, this section is visible but locked. Upgrade in **Settings → Billing** to enable it.
+</Warning>
+
+## Sub-pages
+
+<Tabs>
+  <Tab title="Today">
+    The **Today** page (`/sales/discipline`) is a live snapshot of your team's discipline status right now. It is designed for a quick morning check-in — open it at the start of the day to see where things stand before your standup.
+
+    The page shows four counters at the top:
+
+    - **Unanswered messages (SLA)** — leads with an incoming message that has not received a reply within your configured SLA window (default: 3 working hours)
+    - **Overdue tasks (>24h)** — tasks that passed their due date by more than 24 working hours
+    - **Deals without tasks** — open deals that have no scheduled task at all
+    - **Open conversations** — active conversations where the manager is listed as responsible but has not closed the dialogue
+
+    Each counter shows a delta versus yesterday so you can see whether the situation is improving or getting worse.
+
+    Below the counters, a **manager breakdown table** lists every active manager with their individual counts for each metric. Rows are color-coded: red for any metric at 3 or above, yellow for 1–2, and no highlight for a clean day.
+
+    A **7-day response time heat map** rounds out the page. Each cell represents one manager for one day, colored by their total breach count that day. Clicking any cell opens a drill-down with the specific deals and messages behind that day's violations.
+
+    <Tip>
+    Click a KPI counter to filter the manager table to only those with violations in that category. Click any cell in the heat map to open the incident detail for that manager and day.
+    </Tip>
+  </Tab>
+  <Tab title="Activity">
+    The **Activity** page (`/sales/discipline/activity`) shows what each manager actually did during the selected period — calls made and received, chat messages sent, tasks completed, and deals created.
+
+    Each manager row includes:
+
+    - **Calls out / Calls in** — number of outgoing and incoming calls, with total duration in minutes
+    - **Chats** — outgoing chat messages sent
+    - **Tasks completed** — tasks marked as done during the period
+    - **Status changes** — manual pipeline stage changes (a proxy for active deal management)
+    - **Deals created** — new deals opened by this manager
+    - **Activity score** — a composite 0–100 score summarizing the day's work
+
+    ### Activity score explained
+
+    The score combines all of the above into a single number on a 0–100 scale. More calls, chats, and tasks completed push the score up. Here is how each action is weighted:
+
+    | Action | Weight |
+    |--------|--------|
+    | Chat message sent | 1 pt |
+    | Outgoing call | 4 pts |
+    | Minutes of outgoing calls | 0.2 pts per minute |
+    | Task completed | 2 pts |
+    | Pipeline stage change | 0.5 pts |
+    | Deal created | 3 pts |
+
+    The score is capped at 100. A "full productive day" is calibrated to reach around 100 points — for example, making 10 outgoing calls (about 40 points) with 30 minutes of call time (6 pts), completing 5 tasks (10 pts), and sending chat messages throughout the day.
+
+    <Info>
+    The activity score is a guide for workload awareness, not a strict performance rating. A manager handling a few complex, long deals may score lower than one making many short calls, even if they are performing well.
+    </Info>
+  </Tab>
+  <Tab title="History">
+    The **History** page (`/sales/discipline/history`) shows discipline trends over time. Select a date range and a metric — SLA breaches, overdue tasks, deals without tasks, or open conversations — to see a daily line chart for each manager alongside the team average.
+
+    A summary table below the chart shows totals for each manager across the full period, making it easy to identify who has consistently elevated breach counts and who maintains a clean record.
+
+    You can filter by manager to focus on one person's trend, or view the full team to compare side by side. The CSV export button lets you take this data into a spreadsheet for deeper analysis or to share in a weekly report.
+  </Tab>
+  <Tab title="Incidents">
+    The **Incidents** page (`/sales/discipline/incidents`) is a searchable log of every specific rule violation — the individual deals, messages, and tasks behind each breach count.
+
+    Each incident row shows:
+
+    - The violation type (unanswered message, overdue task, deal without task, or open conversation)
+    - The manager responsible
+    - The specific deal or task, with the exact overage time
+    - A direct link to open the item in your CRM
+
+    Filter by period, violation type, and manager to focus the list. Use this view in one-on-one reviews or team retrospectives to discuss concrete examples rather than aggregate numbers.
+
+    <Tip>
+    Deep links work for the Incidents page. If you share a link like `/sales/discipline/incidents?type=sla_breach&manager=...&date=2026-04-24`, it opens with those filters pre-applied — useful for sending a manager a direct link to their own breach log before a review meeting.
+    </Tip>
+  </Tab>
+  <Tab title="Salary (Bonuses)">
+    The **Salary** page (`/sales/discipline/bonuses`) calculates your team's weekly payroll. The calculation runs per manager and combines several components based on the bonus formula you configure in **Settings → Rules and SLA**.
+
+    The full payroll formula is:
+
+    ```
+    Total pay = Base salary
+              + Progressive commission on revenue
+              + Clean day bonus × number of clean days
+              + Conversion bonus (if conversion rate hits a tier)
+              + SCL bonus (if sales cycle is below a threshold)
+              + Team bonus (if team revenue hits a tier)
+              − Deductions (percentage per breach, capped at your maximum)
+    ```
+
+    Each component is optional and can be enabled or disabled independently.
+
+    **Components explained:**
+
+    - **Base salary** — a fixed amount set per manager in **Settings → Team**
+    - **Progressive commission** — your revenue is split into tiers (e.g., first €10k at 5%, next €10k at 7%) and each tier is multiplied by its rate
+    - **Clean day bonus** — a flat bonus for each day where all four discipline metrics were zero (no breaches at all)
+    - **Conversion bonus** — a bonus tier based on the manager's lead-to-payment conversion rate for the week
+    - **SCL bonus** — a bonus based on the manager's average sales cycle length (faster closes earn more)
+    - **Team bonus** — distributed equally when the team's combined revenue hits a target
+    - **Deductions** — a percentage of base salary deducted per violation, with a configurable maximum deduction cap
+
+    Select a week from the date picker and click **Calculate** to see each manager's breakdown. Click any manager row to expand the full calculation with the number of violations per type, commission tiers applied, and which bonus blocks fired.
+
+    Export the result to Google Sheets with one click, or download a CSV to run payroll in your accounting system.
+
+    <Note>
+    Payroll calculations run strictly on a weekly basis. If you configure the formula mid-week, it applies from the start of the next full week. Historical payroll calculations use the formula settings that were active at the time.
+    </Note>
+  </Tab>
+</Tabs>
+
+## Setting up discipline rules
+
+Before the Discipline section shows meaningful data, you need to configure your rules in **Settings → Rules and SLA** (accessible only to Admin and Owner roles).
+
+<Steps>
+  <Step title="Set working hours">
+    Define the days and hours your team works. SLA timers only count working hours — a message received at 6pm on Friday won't breach SLA until Monday morning if you're closed on weekends.
+  </Step>
+  <Step title="Configure your SLA window">
+    Set how many working hours a manager has to reply to a new message before it counts as an SLA breach. The default is 3 hours. Enable "carry over to next day" to pause the timer at the end of a working day and resume it the next morning.
+  </Step>
+  <Step title="Set per-manager base salaries">
+    In **Settings → Team**, set the base salary for each manager. This is required for the Salary calculation to work.
+  </Step>
+  <Step title="Configure your bonus formula">
+    Enable the bonus components you want (commission tiers, clean day bonus, SCL bonus, etc.) and set the parameters for each one. The formula preview in the settings form shows the structure of the calculation before you save.
+  </Step>
+</Steps>

@@ -1,0 +1,72 @@
+---
+title: "Workspace settings: configure your company profile"
+description: "Set your workspace name, timezone, currency, pipeline, and won stages to control how Facultet Analytics calculates all your sales and revenue metrics."
+---
+
+Workspace settings are the foundation of how Facultet Analytics calculates your data. Everything from the leads counted "today" to which deals appear as paid sales is driven by these settings. You need Owner or Admin access to change them. Navigate to **Settings → Workspace** to get started.
+
+## Company profile
+
+Set the name and logo for your workspace. The name appears in the workspace switcher and in any exports or reports you share with your team.
+
+## Localization
+
+### Name and timezone
+
+Your workspace timezone controls **all date calculations across every dashboard** — which leads fall under "today," how periods are sliced, and when daily snapshots are taken.
+
+<Warning>
+  Changing your timezone affects how historical data appears in filtered date
+  ranges. A date range of "April 1–30" will be evaluated differently before and
+  after a timezone change. If you are switching timezones, review your
+  dashboards afterward to make sure the numbers align with your expectations.
+</Warning>
+
+### Currency
+
+Select the currency used to display revenue figures across your dashboards (for example, EUR, USD, or GBP). This is a display setting — it does not convert amounts stored in your CRM.
+
+### Language
+
+Choose the interface language for your workspace. Currently available: **Russian** and **English**.
+
+## CRM and analytics
+
+This section maps your Kommo (amoCRM) pipeline data to Facultet Analytics. You need to have a Kommo integration connected under **Settings → Integrations** before these fields become active.
+
+Use the **Refresh from CRM** button to pull the latest pipeline structure from Kommo whenever you add or rename stages.
+
+### Pipeline selection
+
+Select which Kommo pipeline is your primary sales funnel. Dashboards only count deals from this pipeline. If you have multiple pipelines (for example, one for B2C and one for B2B), choose the one you want to track.
+
+### Won stages
+
+Won stages define what counts as a "sale" in Facultet Analytics. Every payment count, revenue figure, and conversion rate on your dashboards is derived from deals that reached one of the stages you select here.
+
+<Note>
+  Kommo assigns every pipeline two system-level stages: **142** (won / closed
+  and realized) and **143** (lost / closed and not realized). Stage 142 is
+  selected by default when you first connect your CRM. Stage 143 can never be
+  marked as a won stage. You can select additional custom stages alongside 142
+  — for example, "Payment received" and "Enrolled" — if your pipeline uses
+  multiple closing stages.
+</Note>
+
+Select all stages that represent a completed sale in your workflow. If no stages are selected, payments and revenue metrics will show zero.
+
+### Execution pipelines
+
+Some teams move a deal into a separate fulfillment pipeline after payment — for example, a "Student Onboarding" pipeline. By default, Facultet Analytics stops tracking a deal once it leaves your primary sales pipeline.
+
+Add any fulfillment pipeline IDs here so that deals transferred to those pipelines **after a sale** are still counted in your payment totals and cross-analytics. Deals that move to any other pipeline (not listed here) are treated as having left the funnel.
+
+<Tip>
+  If you use a separate onboarding or delivery pipeline, always add it here.
+  Without this setting, sales that follow the standard handoff workflow will
+  appear to go missing from your revenue metrics.
+</Tip>
+
+## Saving changes
+
+Changes are not applied until you click **Save**. A confirmation banner appears at the bottom of the page whenever you have unsaved edits.

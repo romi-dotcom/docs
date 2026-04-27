@@ -1,0 +1,89 @@
+---
+title: "Connect Kommo (amoCRM) to Facultet Analytics"
+description: "Sync your Kommo deals, pipeline stages, manager activity, messages, and calls into Facultet Analytics for complete sales pipeline visibility."
+---
+
+Connecting Kommo (formerly amoCRM) gives Facultet Analytics a live feed of your sales pipeline. Once connected, deals, status changes, manager activity, chat messages, and calls sync automatically into the platform, powering the Sales dashboards, the Manager Discipline module, and cross-channel attribution.
+
+## Prerequisites
+
+- You must have **admin access** to the Kommo account you want to connect.
+- Your Facultet Analytics user must have the **admin** or **owner** role in the workspace.
+
+## Connect your Kommo account
+
+<Steps>
+  <Step title="Open the integrations list">
+    In Facultet Analytics, go to **Settings → Integrations**. You will see a list of available sources.
+  </Step>
+  <Step title="Start the connection">
+    Find **Kommo** in the list and click **Connect**.
+  </Step>
+  <Step title="Authorize in Kommo">
+    You will be redirected to the Kommo OAuth screen. Sign in with your Kommo admin credentials and click **Allow** to grant Facultet Analytics read access to your account.
+  </Step>
+  <Step title="Return to Facultet Analytics">
+    After authorization, Kommo redirects you back automatically. The integration card changes to **Active**, and the initial sync starts in the background.
+  </Step>
+</Steps>
+
+## Initial sync
+
+<Note>
+The first sync pulls your full Kommo history — up to 3 months of deals, events, messages, and calls. For large accounts this may take several minutes. You can navigate away; the sync continues in the background and dashboards populate as data arrives.
+</Note>
+
+## Ongoing sync
+
+After the initial sync completes, Facultet Analytics polls Kommo every **1 minute** and applies any changes incrementally. New deals, stage transitions, messages, and calls appear in dashboards within about a minute of occurring in Kommo.
+
+## Configure which pipeline to track
+
+Facultet Analytics tracks one sales pipeline at a time. After connecting Kommo, tell it which pipeline to use:
+
+1. Go to **Settings → Workspace**.
+2. In the **CRM & Analytics** section, open the **Pipeline** dropdown.
+3. Select the pipeline that represents your main sales funnel.
+4. Click **Save**.
+
+Deals outside the selected pipeline are excluded from all Sales and Cross-channel dashboards.
+
+## Configure "won" stages
+
+Facultet Analytics needs to know which pipeline stages count as a completed sale. These stages determine what appears as a payment in every dashboard.
+
+1. Go to **Settings → Workspace**.
+2. In the **CRM & Analytics** section, locate **What counts as a sale?**
+3. Check the stages that represent a successful deal closure. Stage names and colors come directly from Kommo.
+4. Click **Save**.
+
+<Warning>
+Choose your won stages carefully — these determine what counts as a payment in all dashboards. If you select the wrong stages, revenue and conversion metrics across Sales, Marketing, and Cross-channel reports will be incorrect.
+</Warning>
+
+You can click **↻ Refresh from CRM** at any time to pull the latest stage names and order from Kommo, for example after you rename or reorder stages there.
+
+## What data is synced
+
+| Entity | Details |
+|---|---|
+| Deals (leads) | All deals in the selected pipeline, including amount, responsible manager, and current stage |
+| Status change events | Every pipeline stage transition, with timestamps and the manager who made the change |
+| Managers | User profiles from Kommo, used to attribute deals and activity |
+| Messages | Incoming and outgoing chat messages linked to deals |
+| Calls | Call records from telephony integrations (such as Sipuni), synced via Kommo notes |
+| Pipeline stages | Stage names, order, and colors from Kommo, used to populate workspace settings |
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Sync stopped or data looks stale">
+    Go to **Settings → Integrations** and check the status badge next to Kommo. If it shows **Token expired**, click **Reconnect** and complete the OAuth flow again. This refreshes the access credentials.
+  </Accordion>
+  <Accordion title="Trigger a manual re-sync">
+    On the Kommo integration card in **Settings → Integrations**, click the **Sync** button. This queues an immediate incremental sync that catches up from the last successful run. For a full historical re-sync, disconnect and reconnect the integration.
+  </Accordion>
+  <Accordion title="Pipeline stages are missing or have wrong names">
+    Stage names are cached from Kommo. Go to **Settings → Workspace → CRM & Analytics** and click **↻ Refresh from CRM** to fetch the latest structure from your Kommo account.
+  </Accordion>
+</AccordionGroup>

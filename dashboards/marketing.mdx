@@ -1,0 +1,102 @@
+---
+title: "Marketing dashboard: track ad spend and ROI"
+description: "Analyze ad spend, campaign performance, creatives, and attribution across all your connected channels from one place in Facultet Analytics."
+---
+
+The Marketing section connects your advertising spend to actual sales results. It pulls data from all your connected ad platforms — Meta, Google Ads, TikTok, and others — and links that spend to the leads and payments in your CRM pipeline. You can see which campaigns, ads, and creatives are driving revenue, and which ones are burning budget without results.
+
+## Key metrics explained
+
+Before diving into the sub-pages, here is what the core marketing metrics mean in plain terms.
+
+| Metric | Plain explanation |
+|--------|-----------------|
+| **CPL** (Cost per Lead) | How much you spend on ads for each new lead that enters your pipeline. Lower is better. |
+| **CAC** (Customer Acquisition Cost) | How much you spend on ads for each paying customer. Calculated as total ad spend divided by total sales. |
+| **ROAS** (Return on Ad Spend) | For every euro spent on ads, how many euros of revenue did you get back, expressed as a percentage. 200% means you made €2 for every €1 spent. |
+| **DRR** (Ad spend ratio) | Ad spend as a share of your total revenue, expressed as a percentage. Lower means your ads are more efficient. |
+| **CTR** (Click-through rate) | The percentage of people who saw your ad and clicked on it. |
+| **CPM** | Cost per 1,000 impressions — how much you pay to show your ad 1,000 times. |
+
+<Note>
+Facultet Analytics calculates CPL, CAC, and ROAS against **all** leads and sales in your pipeline, not just those with ad attribution. This gives you a conservative, accurate view of your true acquisition cost. Each metric card also shows an "ad-attributed only" variant for comparison.
+</Note>
+
+### Included campaigns toggle
+
+You can exclude specific campaigns from all marketing metrics. Go to the Campaigns sub-page, open a campaign, and toggle **Included** off. Once excluded, that campaign's spend no longer counts toward CPL, CAC, ROAS, or any other aggregate. This is useful for brand awareness campaigns, test budgets, or any spend you do not want reflected in your performance KPIs.
+
+## Sub-pages
+
+<Tabs>
+  <Tab title="Summary">
+    The **Summary** page is your marketing homepage. It shows 10 KPIs across the top:
+
+    - **Spend** — total ad budget in the period
+    - **Impressions** — total ad impressions
+    - **CTR** — click-through rate across all campaigns
+    - **Leads** — total leads in the pipeline (with a breakdown of how many came from ads)
+    - **CPL** — cost per lead (total and ad-attributed)
+    - **ROAS** — return on ad spend (total and ad-attributed)
+    - **Sales** — total won deals in the period
+    - **CAC** — customer acquisition cost (total and ad-attributed)
+    - **Revenue** — total revenue (with ad-attributed breakdown)
+    - **Active campaigns** — number of campaigns with spend, leads, or sales in the period
+
+    Below the KPI grid, a **channel table** shows every connected channel (Meta, Google, WhatsApp, website, etc.) with its spend, leads, sales, revenue, and ROAS. Click **More detail** to jump to the Attribution sub-page.
+
+    At the bottom, two ranked lists highlight where your budget is working hardest: top channels by spend and top channels by revenue.
+  </Tab>
+  <Tab title="Campaigns">
+    The **Campaigns** page (`/marketing/campaigns`) shows a detailed table with one row per campaign. Columns include:
+
+    - Spend, impressions, clicks
+    - CTR, CPM
+    - Leads attributed to this campaign
+    - CPL and CAC for this campaign
+    - ROAS — color-coded green when above 100% and red when below
+
+    Use this view to compare campaigns head-to-head and pause the ones that are not hitting your ROAS targets.
+
+    <Tip>
+    Sort by ROAS to quickly find your best and worst performing campaigns. Campaigns with spend but zero leads or sales often indicate a tracking or attribution gap.
+    </Tip>
+  </Tab>
+  <Tab title="Ads">
+    The **Ads** page (`/marketing/ads`) goes one level deeper — every individual ad has its own row. Each row shows:
+
+    - A creative preview (image thumbnail, video badge, or text snippet)
+    - The parent campaign name
+    - Full performance metrics: spend, CTR, CPM, leads, CPL, CAC, ROAS
+
+    Use this view when you want to understand which specific creative is driving performance within a campaign, or when you are comparing ad copy variations.
+  </Tab>
+  <Tab title="Creatives">
+    The **Creatives** page (`/marketing/creatives`) displays a visual gallery of your ad creatives. Each tile shows:
+
+    - A thumbnail preview
+    - A type badge (image, video, or text)
+    - A channel chip showing which platform the creative runs on
+    - Key metrics: spend, ROAS, leads, and sales
+
+    One creative can run across multiple ads and ad sets. Facultet Analytics aggregates all the spend and results from every ad using that creative into a single tile, so you can see the true impact of each piece of content.
+
+    Sort the gallery by ROAS or spend to find your highest-performing creatives and use them as templates for future content.
+  </Tab>
+  <Tab title="Attribution">
+    The **Attribution** page (`/marketing/attribution`) answers the question: how well are your leads being tracked back to their source?
+
+    At the top, a **health bar** shows what percentage of your leads have:
+    - Full ad attribution (linked to a specific campaign via UTM tags or ad click tracking)
+    - A known lead source (WhatsApp, website, Instagram DM, Telegram — resolved from CRM contact tags)
+    - No attribution at all (no UTM parameters and no recognized source)
+
+    Below the health bar, a **channel breakdown table** shows leads, sales, and revenue split by channel, including an "Unattributed" row for deals with no known source. Unattributed deals are still counted in your totals — they are real sales, they just cannot be linked to a specific campaign.
+
+    The second panel shows a **UTM cohort table** — the top 50 combinations of `utm_source`, `utm_medium`, `utm_campaign`, and `utm_content` found in your leads. This is useful for verifying that your UTM tagging conventions are consistent, and for spotting traffic that is being tagged in unexpected ways.
+
+    <Info>
+    UTM cohort data comes directly from the lead record in your CRM. It does not depend on your ad platform attribution — so it reflects what your tracking links actually captured, not what the ad platform claims.
+    </Info>
+  </Tab>
+</Tabs>

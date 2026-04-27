@@ -1,0 +1,97 @@
+---
+title: "Configure payroll and bonus rules"
+description: "Set up base salaries, progressive commission tiers, and performance bonuses so Facultet Analytics calculates weekly payroll automatically for each manager."
+---
+
+Facultet Analytics can calculate weekly payroll for your sales managers, combining a fixed base salary with several performance-based components. Each component is independent — you turn on only the ones that match your compensation model. Results appear in **Sales → Discipline → Salary** after each weekly calculation runs.
+
+<Note>
+  Payroll calculation requires a **Pro** or **Enterprise** plan. It is not
+  available on the Starter plan. If you are on Starter, you can still configure
+  the rules in advance; the calculations will activate when you upgrade.
+</Note>
+
+## Payroll formula
+
+The total payout for each manager is calculated as:
+
+```
+Total = Base + Commission + CleanDayBonus + ConversionBonus + SCLBonus + TeamBonus − Deductions
+```
+
+Every term except Base is optional. Disable any component you do not use and it is excluded from the calculation.
+
+## Components
+
+### Base salary
+
+Set a fixed base salary per manager in **Settings → Team** on each manager's profile. This is the floor amount every manager receives regardless of performance. If you do not use a base salary model, set it to zero.
+
+### Progressive commission
+
+Commission is calculated on the manager's revenue for the week using a tiered rate table. Each tier specifies a revenue ceiling and a commission rate. The rate applies only to the portion of revenue within that tier's range — not to the total.
+
+**Example configuration:**
+
+| Revenue up to | Rate |
+|---|---|
+| €5,000 | 5% |
+| €10,000 | 7% |
+| Above €10,000 | 10% |
+
+A manager who brings in €12,000 in a week earns: €5,000 × 5% + €5,000 × 7% + €2,000 × 10% = €250 + €350 + €200 = **€800 commission**.
+
+You can define as many tiers as you need. If a manager's revenue does not reach the first tier ceiling, the first rate applies to their full revenue.
+
+### Clean day bonus
+
+A manager earns a bonus for each working day where all four discipline indicators are zero:
+
+- No unanswered messages (SLA breaches)
+- No overdue tasks
+- No open deals without a scheduled task
+- No unclosed conversations
+
+Set the bonus amount per clean day. A manager with five clean days in a week earns five times the bonus amount. This component rewards consistent daily habits rather than just weekly outcomes.
+
+### Conversion bonus
+
+A bonus awarded based on the manager's lead-to-sale conversion rate for the week. You define tiers: a conversion rate above threshold A earns bonus X, above threshold B earns bonus Y, and so on.
+
+To protect against statistical noise from small samples, the conversion bonus only applies if the manager closed at least a minimum number of deals during the week. The default minimum is **2 won deals**. You can adjust this threshold in the payroll settings.
+
+### Sales cycle length (SCL) bonus
+
+A bonus based on how fast the manager closes deals on average, measured in days from lead creation to won status. Shorter average cycle = higher bonus. You configure tiers mapping average days to bonus amounts.
+
+Like the conversion bonus, SCL requires a minimum number of closed deals before it applies. The default minimum is **2 won deals**.
+
+### Team bonus
+
+A shared bonus distributed to all managers when the team's total weekly revenue crosses a threshold. You configure one or more revenue tiers, each with a fixed bonus amount paid to every manager. This component encourages collective performance alongside individual incentives.
+
+### Deductions
+
+Deductions reduce payroll based on discipline breaches. You configure a percentage deduction per breach type (for example, 0.5% of base salary per SLA breach). Deductions are capped at a maximum percentage of base salary so that a bad week cannot result in a zero or negative payout.
+
+**Example:** if the deduction cap is 20% and a manager accumulates deductions totaling 35% of their base salary, only 20% is deducted.
+
+## Enabling and disabling components
+
+Each component has an on/off toggle. Disabled components are completely excluded from the calculation — they do not appear in the salary breakdown shown to managers or exported to reports.
+
+<Tip>
+  Start with just Base and Commission enabled while you calibrate your numbers.
+  Add Clean Day and Conversion bonuses once you have a few weeks of data to
+  understand typical ranges for your team.
+</Tip>
+
+## When payroll runs
+
+The payroll calculation runs **weekly**, covering Monday through Sunday. Results are available in **Sales → Discipline → Salary** the following day. The breakdown shows each component separately so you can see exactly how each manager's total was reached.
+
+You can also export salary results to Google Sheets directly from the Salary tab.
+
+## Configuring the rules
+
+Navigate to **Sales → Discipline → Settings** to configure the full payroll formula, including tier tables, minimum sample sizes, deduction rates, and the cap. Per-manager base salaries are set in **Settings → Team** on each manager's profile.

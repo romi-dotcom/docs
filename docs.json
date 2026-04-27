@@ -1,0 +1,66 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "Facultet Analytics",
+  "theme": "almond",
+  "favicon": "https://media.brand.dev/bb742a09-96d8-4c52-9bfe-bb7c3079a4a1.svg",
+  "colors": {
+    "primary": "#1c8c7c",
+    "light": "#d5ece4"
+  },
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/romi-dotcom/facultet-analytics"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "workspaces"
+            ]
+          },
+          {
+            "group": "Dashboards",
+            "pages": [
+              "dashboards/overview",
+              "dashboards/marketing",
+              "dashboards/sales",
+              "dashboards/cross-analytics",
+              "dashboards/discipline"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/kommo-amocrm",
+              "integrations/meta-ads"
+            ]
+          },
+          {
+            "group": "Settings",
+            "pages": [
+              "settings/workspace",
+              "settings/team-roles",
+              "settings/goals-kpi",
+              "settings/payroll-rules"
+            ]
+          },
+          {
+            "group": "Plans & Billing",
+            "pages": [
+              "billing/plans",
+              "billing/trial"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
